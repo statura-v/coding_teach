@@ -76,6 +76,15 @@ for(const [id,count] of [['week',24],['lab',5]]){
  const group=CHECKPOINTS[id];assert.equal(group.length,count);
  for(const [probe,evidence,repeat] of group)assert(probe&&evidence&&repeat>=1&&repeat<=(id==='week'?96:25));
 }
+const journal=fs.readFileSync(path.join(root,'exercises/backend/python/bookings.txt'),'utf8').trim().split(/\r?\n/).map(line=>line.split(','));
+assert.equal(journal.length,6);
+assert(journal.every(row=>row.length===4));
+assert.deepEqual(journal.map(row=>row[0]),['101','102','103','104','105','105']);
+assert(Number.isNaN(Number(journal[1][2])));
+assert.equal(journal[0][3],journal[3][2]);
+assert.deepEqual(journal[0].slice(2),journal[2].slice(2));
+assert.notEqual(journal[0][1],journal[2][1]);
+assert.notEqual(journal[4][1],journal[5][1]);
 assert.equal(OPS.length,8);
 assert.equal(START.length,9);
 assert(START.every(s=>s[6].length&&s[4].length===3));

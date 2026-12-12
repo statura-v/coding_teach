@@ -152,6 +152,7 @@ function lesson(id,n){
  ${id==='week'&&[37,38,77].includes(n)?out('https://www.rabbitmq.com/docs/confirms','Два вида подтверждений RabbitMQ'):''}
  ${id==='week'&&n===20?out('https://www.postgresql.org/docs/current/sql-update.html','Условное обновление и RETURNING'):''}
  ${id==='lab'&&n>=12&&n<=21&&n!==17?'<a href="#lab/'+(n<17?11:17)+'">Команда PY и окружение →</a>':''}
+ ${id==='week'&&n>=4&&n<=8?'<a href="exercises/backend/python/bookings.txt" download="bookings.txt">Скачать журнал bookings.txt ↓</a>':''}
  ${id==='week'&&[2,7,8,50,54,55,56].includes(n)?out(location.protocol==='file:'||local?path:'https://github.com/statura-v/coding_teach/blob/main/'+path,'Заготовка и автотесты'):''}
  ${id==='week'&&n===47?'<a href="#market">Текущий срез вакансий →</a>':''}
  ${id==='week'?([1,2,3,4,5,6,7,8,9,13,16,23,49,65].includes(n)?'<a href="#setup">Как запустить код →</a>':'')+'<a href="#labs">Задачи игрового клуба →</a>':''}</div>

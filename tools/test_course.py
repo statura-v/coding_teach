@@ -54,6 +54,9 @@ def check(browser, width):
                 const current = lessons[i];
                 verify(document.querySelector('main h1').textContent === current.title, 'title');
                 verify(document.querySelectorAll('[data-mark]').length === current.steps.length, 'steps');
+                if (section === 'week' && i >= 3 && i < 8) {
+                    verify(document.querySelector('a[download="bookings.txt"]'), 'journal download');
+                }
                 if (section === 'week') {
                     const urls = [...document.querySelectorAll('aside a')].map(a=>a.getAttribute('href'));
                     verify(urls.includes(REFERENCES[i][1]), 'lesson reference');
