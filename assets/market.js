@@ -101,13 +101,15 @@ function drawMarket(){
  };
 }
 function forecast(snapshots){
- const series=snapshots.slice(0,8).map(s=>[Date.parse(s.date)/86400000,seriesRow(s.rows.find(r=>r.id===job))[metric]]).filter(x=>x[1]!=null);
- if(series.length<4||series[0][0]-series.at(-1)[0]<21||series[0][0]!==Date.parse(snapshots[0].date)/86400000)return '<p><b>Оценка на 7 дней</b> появится после 4 дат с данными за период от 21 дня, включая выбранную дату.</p>';
+ // One observation per UTC date. Preserve at least three weeks even with daily refreshes.
+ const latest=Date.parse(snapshots[0].date)/86400000;
+ const series=snapshots.map(s=>[Date.parse(s.date)/86400000,seriesRow(s.rows.find(r=>r.id===job))[metric]]).filter(([t,v])=>v!=null&&latest-t<=90);
+ if(series.length<4||series[0][0]-series.at(-1)[0]<21||series[0][0]!==Date.parse(snapshots[0].date)/86400000)return '<p><b>Оценка на 7 дней</b> появится после 4 дат с данными за период от 21 дня, включая выбранную дату. Берём срезы за последние 90 дней.</p>';
  const slopes=[];
  series.forEach(([t,y],i)=>series.slice(i+1).forEach(([a,b])=>slopes.push((y-b)/(t-a))));
  slopes.sort((a,b)=>a-b);
  const slope=(slopes[Math.floor(slopes.length/2)]+slopes[Math.floor((slopes.length-1)/2)])/2;
- return '<p><b>Через 7 дней ≈ '+fmt(Math.max(0,Math.round(series[0][1]+7*slope)))+'</b>. К последнему значению прибавлен медианный суточный наклон всех пар за '+series.length+' дат × 7. Нижний предел — ноль. Это экстраполяция выборки без сезонности, неопределённость высокая.</p>'
+ return '<p><b>Через 7 дней ≈ '+fmt(Math.max(0,Math.round(series[0][1]+7*slope)))+'</b>. К последнему значению прибавлен медианный суточный наклон всех пар в окне 90 дней за '+series.length+' дат × 7. Нижний предел — ноль. Это экстраполяция выборки без сезонности, неопределённость высокая.</p>'
 }
 function marketInit(){
  db=window.MARKET||[];dateIndex=0;

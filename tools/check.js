@@ -31,3 +31,16 @@ for (const [,file] of fs.readFileSync(path.join(root,'index.html'),'utf8').match
  if(!file.startsWith('http'))assert(fs.statSync(path.join(root,file)).isFile(),file);
 }
 console.log('96 недель, 96 ссылок, 25 практикумов, 9 заданий Python и 8 занятий DevOps. Структура в порядке.');
+
+// Test the trend function against synthetic arithmetic sequences, separate from the public data.
+const vm=require('node:vm');
+const context={};
+vm.runInNewContext(fs.readFileSync(path.join(root,'assets/market.js'),'utf8'),context);
+const observations=Array.from({length:30},(_,i)=>({
+ date:new Date(Date.UTC(2026,1,1-i)).toISOString().slice(0,10),rows:[{id:'python',count:50-i}]
+}));
+assert(context.forecast(observations.slice(0,20)).includes('появится'));
+assert(context.forecast(observations).includes('≈ 57'));
+assert(context.forecast(observations.filter((_,i)=>!(i%7))).includes('≈ 57'));
+assert(context.forecast(observations.slice(0,1)).includes('появится'));
+console.log('Проверено короткое окно, ежедневные и еженедельные замеры.');
