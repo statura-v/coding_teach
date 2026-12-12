@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340" fill="none">
+<defs>
+ <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15" fill="#aec6ff"/></pattern>
+ <linearGradient id="top" x1="0" x2="1" y1="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#dfebff"/></linearGradient>
+ <linearGradient id="side"><stop stop-color="#81aaff"/><stop offset=".48" stop-color="#bdd6ff"/><stop offset=".51" stop-color="#7497f8"/><stop offset="1" stop-color="#3965e4"/></linearGradient>
+ <linearGradient id="blue"><stop stop-color="#5a90ff"/><stop offset="1" stop-color="#1944de"/></linearGradient>
+ <path id="plate" d="M-131 -6L-16 -65Q0 -73 16 -65L131 -6Q144 1 131 8L16 69Q0 77 -16 69L-131 8Q-144 1 -131 -6Z"/>
+ <path id="edge" d="M-137.5 0V17Q-138 22 -131 26L-16 87Q0 95 16 87L131 26Q138 22 137.5 17V0"/>
+ <g id="led"><circle r="3" fill="#97ffde"/><circle cx="10" cy="5" r="3" fill="#97ffde"/><circle cx="20" cy="10" r="3" fill="#fff"/></g>
+ <g id="node"><circle r="5" fill="#eff5ff" stroke="#3b68ee" stroke-width="2"/></g>
+</defs>
+<rect width="520" height="340" fill="url(#grid)" opacity=".8"/>
+<g stroke="#7097f3" stroke-width="1.7" stroke-linejoin="round"><path d="M73 94l-39 21 86 44h34M429 87l55 28-88 46h-29M145 218l-57 30 55 29M378 220l36 19 43-22M293 288l38 20 86-44M179 129l-66-34 74-38" stroke-dasharray="5 5"/><path d="M125 204l-33 17-64-35M353 100l49-26-63-33M144 183l-35 18-61-32M361 196l40 21 78-40"/></g>
+<use href="#node" x="143" y="277"/><use href="#node" x="28" y="186"/><use href="#node" x="457" y="217"/><use href="#node" x="339" y="41"/><use href="#node" x="417" y="264"/><use href="#node" x="187" y="57"/>
+<g transform="translate(259 219)" stroke-width="2.2" stroke="#17388b">
+ <use href="#plate" y="29" fill="#b9ceff" opacity=".65" stroke="none"/>
+ <use href="#edge" fill="#133682"/><use href="#plate" fill="url(#blue)"/>
+ <use href="#led" x="-112" y="27" stroke="none"/>
+ <path d="M60 56l47-25M60 61l47-25" stroke="#7ea9ff"/>
+ <g transform="translate(0 -61)">
+ <use href="#edge" fill="#1e48c9"/><use href="#plate" fill="#6699ff"/>
+ <path d="M-94 1l94 50L94 1M-70 2L0 39 70 2" stroke="#b3d5ff"/>
+ <use href="#led" x="-112" y="27" stroke="none"/>
+ <path d="M70 56l30-16" stroke="#cddaff" stroke-width="5"/>
+ </g>
+ <g transform="translate(0 -125)">
+ <use href="#edge" fill="url(#side)"/><use href="#plate" fill="url(#top)"/>
+ <path d="M-109 30l22 12M-80 46l12 6M60 62l29-15" stroke="#285be1" stroke-width="4" stroke-linecap="round"/>
+ <g transform="matrix(.92 .48 -.92 .48 0 0)" stroke="none">
+ <path fill="#2352dd" d="M-4 -57Q-30 -57 -30 -45V-29H4V-24H-44Q-58 -24 -58 2T-43 27H-34V11Q-34 -4 -18 -4H17Q30 -4 30 -18V-44Q30 -57 -4 -57"/>
+ <path fill="#ffb62c" d="M-4 -57Q-30 -57 -30 -45V-29H4V-24H-44Q-58 -24 -58 2T-43 27H-34V11Q-34 -4 -18 -4H17Q30 -4 30 -18V-44Q30 -57 -4 -57" transform="rotate(180)"/>
+ <circle r="5" cx="-16" cy="-44" fill="white"/><circle r="5" cx="16" cy="44" fill="white"/>
+ </g></g>
+</g>
+<g stroke-width="2" stroke="#1b4297" stroke-linejoin="round">
+ <g transform="translate(42 44)"><path d="M0 5L8 1 74 34V84L65 89 0 55Z" fill="#97bbff"/><path d="M0 5L65 38V89L0 55Z" fill="white"/><path d="M65 38l9-4v50l-9 5Z" fill="#497df2"/><path d="M14 28l12 16-12 5M33 59l16 8" stroke="#2756e6" stroke-linecap="round" stroke-width="5"/></g>
+ <g transform="translate(406 99)"><path d="M0 27L58 -3 66 2V56L8 86 0 81Z" fill="#b5cfff"/><path d="M8 32L66 2V56L8 86Z" fill="#2757e9"/><path d="M0 27l8 5v54l-8-5Z" fill="#82acff"/><path d="M27 37l-9 16 9 5M46 27l9 6-9 15M40 26l-8 35" stroke="white" stroke-linecap="round" stroke-width="3.5"/></g>
+</g></svg>

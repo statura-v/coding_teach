@@ -1,0 +1,543 @@
+{
+  "date": "2026-12-12",
+  "capturedAt": "2026-12-12T18:21:33+00:00",
+  "method": "title-v1",
+  "market": "ru",
+  "currency": "RUB",
+  "period": "month",
+  "tax": "unknown",
+  "source": "Работа России",
+  "url": "https://trudvsem.ru/",
+  "coverage": "РФ · до 400 результатов на запрос. Обновлены за 90 дней. Отбор по заголовку.",
+  "note": "Небольшая выборка одного портала. Удалёнка учитывается только при явной отметке. Месяц отражает создание сохранившихся объявлений.",
+  "queries": {
+    "python": {
+      "pages": 4,
+      "received": 367,
+      "capped": false
+    },
+    "golang": {
+      "pages": 1,
+      "received": 10,
+      "capped": false
+    },
+    "разработчик go": {
+      "pages": 1,
+      "received": 5,
+      "capped": false
+    },
+    "go разработчик": {
+      "pages": 1,
+      "received": 5,
+      "capped": false
+    },
+    "devops": {
+      "pages": 1,
+      "received": 74,
+      "capped": false
+    },
+    "sre": {
+      "pages": 1,
+      "received": 7,
+      "capped": false
+    },
+    "embedded": {
+      "pages": 1,
+      "received": 58,
+      "capped": false
+    },
+    "микроконтроллеров": {
+      "pages": 2,
+      "received": 111,
+      "capped": false
+    },
+    "микроконтроллеры": {
+      "pages": 2,
+      "received": 111,
+      "capped": false
+    },
+    "встраиваемых": {
+      "pages": 1,
+      "received": 91,
+      "capped": false
+    },
+    "плис": {
+      "pages": 1,
+      "received": 40,
+      "capped": false
+    },
+    "fpga": {
+      "pages": 1,
+      "received": 11,
+      "capped": false
+    },
+    "verilog": {
+      "pages": 1,
+      "received": 23,
+      "capped": false
+    },
+    "c++": {
+      "pages": 4,
+      "received": 400,
+      "capped": true
+    }
+  },
+  "rows": [
+    {
+      "id": "python",
+      "count": 9,
+      "remote": 1,
+      "paid": 8,
+      "median": 65000.0,
+      "p90": null,
+      "highPaid": 5,
+      "highMedian": 80000,
+      "highP90": null,
+      "monthly": {
+        "2026-07": 1,
+        "2026-08": 1,
+        "2026-09": 0,
+        "2026-10": 0,
+        "2026-11": 2,
+        "2026-12": 0
+      },
+      "grades": [
+        {
+          "id": "junior",
+          "count": 1,
+          "remote": 0,
+          "paid": 1,
+          "median": 60000,
+          "p90": null,
+          "highPaid": 1,
+          "highMedian": 90000,
+          "highP90": null
+        },
+        {
+          "id": "middle",
+          "count": 6,
+          "remote": 1,
+          "paid": 5,
+          "median": 50000,
+          "p90": null,
+          "highPaid": 4,
+          "highMedian": 75000.0,
+          "highP90": null
+        },
+        {
+          "id": "senior",
+          "count": 1,
+          "remote": 0,
+          "paid": 1,
+          "median": 100000,
+          "p90": null,
+          "highPaid": 0,
+          "highMedian": null,
+          "highP90": null
+        },
+        {
+          "id": "lead",
+          "count": 0,
+          "remote": 0,
+          "paid": 0,
+          "median": null,
+          "p90": null,
+          "highPaid": 0,
+          "highMedian": null,
+          "highP90": null
+        },
+        {
+          "id": "unknown",
+          "count": 1,
+          "remote": 0,
+          "paid": 1,
+          "median": 100000,
+          "p90": null,
+          "highPaid": 0,
+          "highMedian": null,
+          "highP90": null
+        }
+      ]
+    },
+    {
+      "id": "go",
+      "count": 6,
+      "remote": 0,
+      "paid": 6,
+      "median": 65000.0,
+      "p90": null,
+      "highPaid": 4,
+      "highMedian": 132500.0,
+      "highP90": null,
+      "monthly": {
+        "2026-07": 0,
+        "2026-08": 0,
+        "2026-09": 2,
+        "2026-10": 1,
+        "2026-11": 1,
+        "2026-12": 0
+      },
+      "grades": [
+        {
+          "id": "junior",
+          "count": 0,
+          "remote": 0,
+          "paid": 0,
+          "median": null,
+          "p90": null,
+          "highPaid": 0,
+          "highMedian": null,
+          "highP90": null
+        },
+        {
+          "id": "middle",
+          "count": 1,
+          "remote": 0,
+          "paid": 1,
+          "median": 70000,
+          "p90": null,
+          "highPaid": 0,
+          "highMedian": null,
+          "highP90": null
+        },
+        {
+          "id": "senior",
+          "count": 0,
+          "remote": 0,
+          "paid": 0,
+          "median": null,
+          "p90": null,
+          "highPaid": 0,
+          "highMedian": null,
+          "highP90": null
+        },
+        {
+          "id": "lead",
+          "count": 2,
+          "remote": 0,
+          "paid": 2,
+          "median": 132300.0,
+          "p90": null,
+          "highPaid": 1,
+          "highMedian": 250000,
+          "highP90": null
+        },
+        {
+          "id": "unknown",
+          "count": 3,
+          "remote": 0,
+          "paid": 3,
+          "median": 60000,
+          "p90": null,
+          "highPaid": 3,
+          "highMedian": 65000,
+          "highP90": null
+        }
+      ]
+    },
+    {
+      "id": "devops",
+      "count": 15,
+      "remote": 0,
+      "paid": 15,
+      "median": 104000,
+      "p90": 150000,
+      "highPaid": 7,
+      "highMedian": 140000,
+      "highP90": null,
+      "monthly": {
+        "2026-07": 4,
+        "2026-08": 0,
+        "2026-09": 1,
+        "2026-10": 2,
+        "2026-11": 5,
+        "2026-12": 3
+      },
+      "grades": [
+        {
+          "id": "junior",
+          "count": 0,
+          "remote": 0,
+          "paid": 0,
+          "median": null,
+          "p90": null,
+          "highPaid": 0,
+          "highMedian": null,
+          "highP90": null
+        },
+        {
+          "id": "middle",
+          "count": 2,
+          "remote": 0,
+          "paid": 2,
+          "median": 115000.0,
+          "p90": null,
+          "highPaid": 2,
+          "highMedian": 195000.0,
+          "highP90": null
+        },
+        {
+          "id": "senior",
+          "count": 3,
+          "remote": 0,
+          "paid": 3,
+          "median": 104000,
+          "p90": null,
+          "highPaid": 2,
+          "highMedian": 327500.0,
+          "highP90": null
+        },
+        {
+          "id": "lead",
+          "count": 0,
+          "remote": 0,
+          "paid": 0,
+          "median": null,
+          "p90": null,
+          "highPaid": 0,
+          "highMedian": null,
+          "highP90": null
+        },
+        {
+          "id": "unknown",
+          "count": 10,
+          "remote": 0,
+          "paid": 10,
+          "median": 105000.0,
+          "p90": 140000,
+          "highPaid": 3,
+          "highMedian": 40250,
+          "highP90": null
+        }
+      ]
+    },
+    {
+      "id": "embedded",
+      "count": 9,
+      "remote": 0,
+      "paid": 9,
+      "median": 111000,
+      "p90": null,
+      "highPaid": 1,
+      "highMedian": 120000,
+      "highP90": null,
+      "monthly": {
+        "2026-07": 0,
+        "2026-08": 0,
+        "2026-09": 0,
+        "2026-10": 0,
+        "2026-11": 1,
+        "2026-12": 0
+      },
+      "grades": [
+        {
+          "id": "junior",
+          "count": 0,
+          "remote": 0,
+          "paid": 0,
+          "median": null,
+          "p90": null,
+          "highPaid": 0,
+          "highMedian": null,
+          "highP90": null
+        },
+        {
+          "id": "middle",
+          "count": 0,
+          "remote": 0,
+          "paid": 0,
+          "median": null,
+          "p90": null,
+          "highPaid": 0,
+          "highMedian": null,
+          "highP90": null
+        },
+        {
+          "id": "senior",
+          "count": 0,
+          "remote": 0,
+          "paid": 0,
+          "median": null,
+          "p90": null,
+          "highPaid": 0,
+          "highMedian": null,
+          "highP90": null
+        },
+        {
+          "id": "lead",
+          "count": 0,
+          "remote": 0,
+          "paid": 0,
+          "median": null,
+          "p90": null,
+          "highPaid": 0,
+          "highMedian": null,
+          "highP90": null
+        },
+        {
+          "id": "unknown",
+          "count": 9,
+          "remote": 0,
+          "paid": 9,
+          "median": 111000,
+          "p90": null,
+          "highPaid": 1,
+          "highMedian": 120000,
+          "highP90": null
+        }
+      ]
+    },
+    {
+      "id": "rtl",
+      "count": 12,
+      "remote": 0,
+      "paid": 12,
+      "median": 125000.0,
+      "p90": 200000,
+      "highPaid": 3,
+      "highMedian": 150000,
+      "highP90": null,
+      "monthly": {
+        "2026-07": 0,
+        "2026-08": 1,
+        "2026-09": 0,
+        "2026-10": 0,
+        "2026-11": 3,
+        "2026-12": 2
+      },
+      "grades": [
+        {
+          "id": "junior",
+          "count": 0,
+          "remote": 0,
+          "paid": 0,
+          "median": null,
+          "p90": null,
+          "highPaid": 0,
+          "highMedian": null,
+          "highP90": null
+        },
+        {
+          "id": "middle",
+          "count": 0,
+          "remote": 0,
+          "paid": 0,
+          "median": null,
+          "p90": null,
+          "highPaid": 0,
+          "highMedian": null,
+          "highP90": null
+        },
+        {
+          "id": "senior",
+          "count": 3,
+          "remote": 0,
+          "paid": 3,
+          "median": 200000,
+          "p90": null,
+          "highPaid": 1,
+          "highMedian": 180000,
+          "highP90": null
+        },
+        {
+          "id": "lead",
+          "count": 0,
+          "remote": 0,
+          "paid": 0,
+          "median": null,
+          "p90": null,
+          "highPaid": 0,
+          "highMedian": null,
+          "highP90": null
+        },
+        {
+          "id": "unknown",
+          "count": 9,
+          "remote": 0,
+          "paid": 9,
+          "median": 100000,
+          "p90": null,
+          "highPaid": 2,
+          "highMedian": 135000.0,
+          "highP90": null
+        }
+      ]
+    },
+    {
+      "id": "cpp",
+      "count": 15,
+      "remote": 1,
+      "paid": 15,
+      "median": 121500,
+      "p90": 185000,
+      "highPaid": 7,
+      "highMedian": 160000,
+      "highP90": null,
+      "monthly": {
+        "2026-07": 0,
+        "2026-08": 5,
+        "2026-09": 2,
+        "2026-10": 2,
+        "2026-11": 1,
+        "2026-12": 1
+      },
+      "grades": [
+        {
+          "id": "junior",
+          "count": 1,
+          "remote": 0,
+          "paid": 1,
+          "median": 150000,
+          "p90": null,
+          "highPaid": 0,
+          "highMedian": null,
+          "highP90": null
+        },
+        {
+          "id": "middle",
+          "count": 1,
+          "remote": 0,
+          "paid": 1,
+          "median": 70000,
+          "p90": null,
+          "highPaid": 1,
+          "highMedian": 90000,
+          "highP90": null
+        },
+        {
+          "id": "senior",
+          "count": 4,
+          "remote": 0,
+          "paid": 4,
+          "median": 132015.0,
+          "p90": null,
+          "highPaid": 0,
+          "highMedian": null,
+          "highP90": null
+        },
+        {
+          "id": "lead",
+          "count": 0,
+          "remote": 0,
+          "paid": 0,
+          "median": null,
+          "p90": null,
+          "highPaid": 0,
+          "highMedian": null,
+          "highP90": null
+        },
+        {
+          "id": "unknown",
+          "count": 9,
+          "remote": 1,
+          "paid": 9,
+          "median": 121500,
+          "p90": null,
+          "highPaid": 6,
+          "highMedian": 180000.0,
+          "highP90": null
+        }
+      ]
+    }
+  ]
+}
