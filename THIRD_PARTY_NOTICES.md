@@ -1,6 +1,7 @@
 # Компоненты и источники
 
 - [Manrope](https://github.com/google/fonts/tree/main/ofl/manrope), файл [Manrope.ttf](assets/Manrope.ttf), лицензия [SIL Open Font License 1.1](assets/OFL.txt).
+- [sql.js](https://github.com/sql-js/sql.js) 1.17.0, дистрибутив npm, sql-wasm-inline.js. В [локальном пакете SQLite](vendor/sqlite.js) код и WebAssembly загружаются в одноразовый Web Worker. [Лицензия MIT](vendor/SQLJS-LICENSE.txt). [Документация SQLite](https://www.sqlite.org/lang_select.html) и [оконные функции](https://www.sqlite.org/windowfunctions.html). Учебные данные вымышлены.
 - [Skulpt](https://skulpt.org/) версии 1.2.0, дистрибутив npm. В [локальном пакете](vendor/skulpt.js) минифицированный runtime обёрнут в функцию для Web Worker, добавлены выбранные модули из skulpt-stdlib.js. Использована [лицензия MIT](vendor/SKULPT-LICENSE.txt). Среда рассчитана на первые девять заданий и отличается от CPython.
 - Рисунок с символом Python обозначает изучаемый язык. Python и его логотип принадлежат Python Software Foundation. Курс независимый.
 - [Работа России](https://trudvsem.ru/opendata/api) и [Himalayas](https://himalayas.app/) используются для расчёта сводных величин. Карточки, контакты и тексты вакансий не публикуются. См. [методику](research/job-market/).

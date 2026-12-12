@@ -1,0 +1,11 @@
+[
+  {
+    "topic": "Типы",
+    "prompt": "Тип целого числа в Python?",
+    "answer": "int"
+  },
+  {
+    "topic": "Типы",
+    "prompt": "Тип строки в Python?"
+  }
+]

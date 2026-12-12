@@ -14,6 +14,8 @@ lint:
 	node --check assets/app.js
 	node --check assets/market.js
 	node --check assets/experiments.js
+	node --check assets/study.js
+	node --check assets/sql.js
 progress:
 	$(PYTHON) -m webbrowser http://127.0.0.1:8765/#progress
 start:

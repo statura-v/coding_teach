@@ -1,0 +1,22 @@
+[
+  {
+    "topic": "HTTP",
+    "prompt": "Метод чтения ресурса?",
+    "answer": "GET"
+  },
+  {
+    "topic": "HTTP",
+    "prompt": "Метод чтения ресурса?",
+    "answer": "get"
+  },
+  {
+    "topic": "HTTP",
+    "prompt": "Метод  чтения ресурса?",
+    "answer": "GET"
+  },
+  {
+    "topic": " HTTP  ",
+    "prompt": " Метод чтения ресурса? ",
+    "answer": "get"
+  }
+]

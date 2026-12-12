@@ -3,7 +3,8 @@ const fs=require('node:fs'),path=require('node:path');
 const assert=require('node:assert/strict');
 const root=path.join(__dirname,'..');
 global.window=global;
-for (let file of ['backend','references','projects','extra','start'])require(path.join(root,'curriculum',file+'.js'));
+for (let file of ['backend','references','projects','extra','start','guide-python','guide-go','guide-projects','sql','traces','checkpoints'])require(path.join(root,'curriculum',file+'.js'));
+require(path.join(root,'data','workshop.js'));
 assert.equal(BACKEND.length,24);
 assert.equal(REFERENCES.length,96);
 assert.equal(new Set(REFERENCES.map(x=>x[1])).size,96);
@@ -24,6 +25,38 @@ for (const course of [BACKEND,PROJECTS]){
  }
 }
 assert.equal(unique.size,121);
+assert.deepEqual([GUIDE_PYTHON.length,GUIDE_GO.length,GUIDE_PROJECTS.length],[48,48,25]);
+const guides=[...GUIDE_PYTHON,...GUIDE_GO,...GUIDE_PROJECTS];
+for(const guide of guides){
+ for(const field of ['predict','result','pitfall','debug','transfer']){
+   assert(typeof guide[field]==='string' && guide[field].trim(),field);
+ }
+ assert(guide.walk.length>=2&&guide.walk.every(step=>typeof step==='string'&&step.trim()));
+}
+assert.equal(new Set(guides.map(g=>g.predict)).size,guides.length);
+assert(GUIDE_PROJECTS.every(g=>g.files));
+assert.equal(TRACES.length,START.length);
+TRACES.forEach(([question,frames,challenge],i)=>{
+ const lines=START[i][2].split('\n');
+ assert(question&&challenge&&frames.length>=2);
+ for(const [number,value,why] of frames)assert(lines[number-1]?.trim()&&value&&why,START[i][0]);
+});
+assert.equal(SQL_TRACK.length,10);
+assert.equal(WORKSHOP.cases.length,2);
+for(const {tables,expected} of WORKSHOP.cases){
+ assert.equal(expected.length,SQL_TRACK.length);
+ assert(tables.booking.every(r=>tables.board.some(b=>b[0]===r[1])&&r[3]<r[4]));
+ expected.forEach(({columns,values})=>assert(values.length&&values.every(row=>row.length===columns.length)));
+}
+for(const item of ['vendor/sqlite.js','vendor/SQLJS-LICENSE.txt','exercises/boards-api/go/catalog_test.go',
+ 'exercises/boards-api/python/test_boards.py','exercises/club/check.py']){
+ assert(fs.statSync(path.join(root,item)).isFile(),item);
+}
+console.log('Разборов:',guides.length,'Шагов:',guides.reduce((sum,g)=>sum+g.walk.length,0),'Задач SQL с двумя наборами:',SQL_TRACK.length);
+for(const [id,count] of [['week',24],['lab',5]]){
+ const group=CHECKPOINTS[id];assert.equal(group.length,count);
+ for(const [probe,evidence,repeat] of group)assert(probe&&evidence&&repeat>=1&&repeat<=(id==='week'?96:25));
+}
 assert.equal(OPS.length,8);
 assert.equal(START.length,9);
 assert(START.every(s=>s[6].length&&s[4].length===3));

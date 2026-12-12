@@ -14,7 +14,7 @@ const paths=[
 ['rtl','FPGA и RTL','Verilog · Zynq','Спроектируй цифровую схему и проследи, как данные проходят по тактам.',hardware('rtl'),'16 недель','M2 23h6V8h8v15h8V8h6M2 28h28'],
 ['ops','DevOps','Linux · Docker · CI','Запусти веб-сервис, найди причину сбоя и проверь восстановление.','#ops','8 недель','M10 25a7 7 0 1 1 1-14 8 8 0 0 1 15 3 6 6 0 1 1-2 11H10ZM13 16l-3 3 3 3m4 0h4']
 ];
-const totals={start:START.length,week:BACKEND.length*4,ops:OPS.length,lab:(window.PROJECTS||[]).reduce((a,b)=>a+b.weeks.length,0)};
+const totals={start:START.length,sql:SQL_TRACK.length,week:BACKEND.length*4,ops:OPS.length,lab:(window.PROJECTS||[]).reduce((a,b)=>a+b.weeks.length,0)};
 let state={}, slot=0, pyWorker, activePage='', pollTimer;
 function loadState(){
   try {slot=Number(localStorage.getItem('ct-profile')==='1');state=JSON.parse(localStorage.getItem('ct-v1-'+slot)||'{}')}catch{}
@@ -42,7 +42,7 @@ function home(){
    <div class="actions">${link('#'+esc(resume),state.last?'Продолжить':'Первое занятие')}<a class="btn light" href="#choose">Как выбрать путь?</a></div>
    </div><img src="assets/stack.svg" alt="Python объединяет программирование и работу с оборудованием"></section>
    <section><div class="row title"><h2>Четыре направления</h2><a href="#market">Сравнить вакансии <span>↗</span></a></div>${pathsHTML()}</section>
-   <section class="feature"><div>${label('Основной курс · 2 года')}<h2>От Python до сервиса на Go</h2><p>Первый год — приложения, базы данных и первые собеседования. Второй — Go, конкурентность и надёжность.</p></div>${link('#course','Программа курса')}</section>`
+   <section class="feature"><div>${label('Основной курс · 2 года')}<h2>От Python до сервиса на Go</h2><p>Первый год — приложения, базы данных и первые собеседования. Второй — Go, конкурентность и надёжность.</p></div>${link('#course','Программа курса')}</section>${practiceMenu()}`
 }
 function trail(url,title){return `<a class="back" href="#${url}">← ${title}</a>`}
 function chapter(m,i,key,offset,open=false){
@@ -57,11 +57,12 @@ function rowLink(id,n,t){
 const meter=(num,total)=>`<progress value="${num}" max="${total}"></progress>`;
 function course(){
  const offset=Math.min(+next('week').split('/')[1]-1,95);
- return `${heading('Основная программа · 8–12 часов в неделю','Бэкенд с нуля','96 учебных недель. Сначала научишься собирать и проверять приложения на Python. После первого года можно пробовать стажировки. На втором перенесёшь этот опыт в Go.')}
+ return `${heading('Основная программа · 8–12 часов в неделю','Бэкенд с нуля','96 учебных недель. Сначала научишься собирать и проверять приложения на Python. На втором году перенесёшь этот опыт в Go. Если ты впервые пишешь код, начни с девяти вводных уроков в разделе 00.')}
+ ${searchBar()}${practiceMenu()}
  <div class="layout"><div>
  <details class="chapter" ${count('start')===0?'open':''}><summary><span class="index">00</span><strong>Попробуй Python в браузере</strong><small>${count('start')} / ${START.length}</small></summary><div>${START.map((s,i)=>rowLink('start',i+1,s[0])).join('')}</div></details>
  ${BACKEND.map((m,i)=>(i===0?'<h2>Год 1 · Python и FastAPI</h2>':i===12?'<h2>Год 2 · Go и архитектура</h2>':'')+chapter(m,i,'week',i*4,i===Math.floor(offset/4))).join('')}</div>
- <aside><div class="box"><h3>Твой маршрут</h3><p>${count('week')} из ${totals.week} недель</p>${meter(count('week'),totals.week)}${link('#'+(count('start')<totals.start?next('start'):next('week')),'Продолжить')}<a href="#setup">Настроить компьютер →</a><a href="#labs">Проекты игрового клуба →</a><a href="#models">Интерактивные опыты →</a><a href="#shelf">Учебники и видео →</a></div>
+ <aside><div class="box"><h3>Твой маршрут</h3><p>${count('week')} из ${totals.week} недель</p>${meter(count('week'),totals.week)}${link('#'+(count('start')<totals.start?next('start'):next('week')),'Продолжить')}<a href="#setup">Настроить компьютер →</a><a href="#models">Интерактивные опыты →</a><a href="#shelf">Учебники и видео →</a></div>
  <div class="box"><h3>Ритм недели</h3><p>1. Разбери пример и запиши прогноз до запуска.</p><p>2. Выполни шаги в своей папке. Каждую работающую версию сохрани в Git.</p><p>3. Попробуй сломать решение. Объясни его брату без подсказок и ИИ.</p></div></aside></div>`
 }
 function getBooks(n){return BOOKS.find(x=>n<=x[0])}
@@ -73,7 +74,7 @@ function shelf(){
 function setup(){
  return trail('course','К программе')+heading('Перед первой неделей','Рабочее место','В браузере можно пройти весь вводный практикум. Для проектов понадобятся Python 3.11 или новее, Git и редактор.')+
  `<article><h2>01 · Установи инструменты</h2><p>${out('https://www.python.org/downloads/','Python')} · ${out('https://git-scm.com/downloads','Git')} · ${out('https://code.visualstudio.com/','VS Code')}. При установке Python в Windows проверь, что интерпретатор доступен из терминала. Перезапусти редактор.</p>
- <h2>02 · Выбери папку</h2><p>В редакторе открой пустую папку workshop и выбери «Терминал → Создать терминал». Выполни команды по одной. Первые две показывают версии, третья начинает локальную историю изменений.</p>
+ <h2>02 · Выбери папку</h2><p>В редакторе ты пишешь код, в терминале запускаешь его, а Python исполняет команды программы. Если перед курсором видишь &gt;&gt;&gt;, введи exit(), чтобы вернуться из Python в терминал. В редакторе открой пустую папку workshop и выбери «Терминал → Создать терминал». Выполни команды по одной. Первые две показывают версии, третья начинает локальную историю изменений.</p>
  ${code('python --version\ngit --version\ngit init')}<p>Если первая команда не найдена, попробуй py -3 в Windows или python3 в Linux и macOS. Сохрани в файле hello.py строку print("OK"). Выполни python hello.py. Если файл не найден, проверь текущую папку и расширение файла.</p>
  <h2>03 · Отдели зависимости</h2><p>Виртуальное окружение хранит библиотеки конкретного проекта. Создай его в папке workshop один раз. В PowerShell для Windows выполни команды по одной. Если выше сработало только py -3, замени им python в первой команде.</p>
  ${code('python -m venv .venv\n.\\.venv\\Scripts\\python.exe -m pip install pytest ruff mypy\n.\\.venv\\Scripts\\python.exe hello.py')}
@@ -81,7 +82,7 @@ function setup(){
  <h3>Как возвращаться к занятиям</h3>
  <p>В новом терминале открой ту же папку и активируй окружение. В PowerShell введи .\\.venv\\Scripts\\Activate.ps1, в bash или zsh — source .venv/bin/activate. Проверь путь к интерпретатору.</p>
  ${code('python -c "import sys; print(sys.executable)"\npython -m pytest --version')}
- <p>В первом ответе должен быть путь к .venv, во втором — версия pytest. Если PowerShell не разрешает запуск скрипта, просто используй .\\.venv\\Scripts\\python.exe вместо python из корня проекта, как на шаге 03. Вызов fastapi dev main.py тогда запиши как .\\.venv\\Scripts\\fastapi.exe dev main.py. В редакторе укажи тот же интерпретатор. Подробнее в ${out('https://docs.python.org/3/library/venv.html','руководстве по venv')}.</p>
+ <p>В первом ответе должен быть путь к .venv, во втором — версия pytest. Если PowerShell не разрешает запуск скрипта, просто используй .\\.venv\\Scripts\\python.exe вместо python из корня проекта, как на шаге 03. Например, для недели 9 из корня проекта используй .\\.venv\\Scripts\\python.exe -m uvicorn main:app --reload. В редакторе укажи тот же интерпретатор. Подробнее в ${out('https://docs.python.org/3/library/venv.html','руководстве по venv')}.</p>
  <h2>04 · Сохрани первую версию</h2>
  <p>Создай файл .gitignore в папке workshop. Перечисли в нём локальные файлы и каталоги, которые не должны попасть в историю проекта.</p>
  ${code('.venv/\n__pycache__/\n.pytest_cache/\n.ruff_cache/\n.mypy_cache/\n.env\n*.db\n*.sqlite*')}
@@ -89,7 +90,7 @@ function setup(){
  ${code('git status\ngit add hello.py .gitignore\ngit diff --cached\ngit commit -m "Run first Python script"')}
  <p>Если Git запросил имя и почту, укажи их в этом проекте командами git config user.name "Твоё имя" и git config user.email "Твой адрес". Подставь свои данные. Для публикации подойдёт noreply-адрес из настроек GitHub. Повтори команду коммита и проверь git log --oneline.</p>
  <h2>05 · Когда понадобятся остальные инструменты</h2>
- <p>До девятой недели достаточно Python и Git. На неделе 9 установишь FastAPI. К неделе 13 понадобятся ${out('https://www.postgresql.org/download/','PostgreSQL')} и клиент psql. Проверь psql --version и подключение к локальному серверу, например psql -d postgres -U postgres, если при установке создана эта роль. Внутри psql введи SELECT 1; и выйди через \\q. Базу workshop создашь в самом уроке.</p>
+ <p>До девятой недели достаточно Python, Git и установленных выше пакетов. На неделе 9 установишь FastAPI. К неделе 13 понадобятся ${out('https://www.postgresql.org/download/','PostgreSQL')} и клиент psql. Проверь psql --version и подключение к локальному серверу, например psql -d postgres -U postgres, если при установке создана эта роль. Внутри psql введи SELECT 1; и выйди через \\q. Базу workshop создашь в самом уроке.</p>
  <p>На неделе 23 используется ${out('https://docs.docker.com/compose/install/','Docker Compose')}. Сначала запусти Docker и проверь docker compose version. Перед неделей 49 установи ${out('https://go.dev/doc/install','Go')} и выполни go version в новом терминале. Примеры с маршрутами HTTP требуют Go 1.22 или новее. Модуль создадим один раз на неделе 49.</p>
  ${link('#week/1','Начать первую неделю')}</article>`
 }
@@ -102,16 +103,17 @@ function end(k,id,n){
 function lesson(id,n){
  const k=id+'/'+n;
  state.last=k;save();
+ if(id==='sql')return sqlLesson(n);
  const goBack={week:'course',lab:'labs',ops:'ops',start:'course'}[id];
  const name={week:'Неделя',lab:'Практикум',ops:'DevOps · Неделя',start:'Первые шаги · Урок'}[id];
  const suffix=label(name+' '+n+' из '+totals[id]);
  const before=trail(goBack,'К программе');
  if(id==='start'){
    const s=START[n-1], [t,p,ex,desc,a,stub,cases,debug]=s;
-   return before+suffix+`<h1>${t}</h1><div class="layout practice"><article><p>${p}</p>${code(ex)}<p>${desc}</p><h2>Твоя задача</h2>${steps(k,a)}
+   return before+suffix+`<h1>${t}</h1><div class="layout practice"><article><button class="jump to-code">К редактору ↓</button><p>${p}</p>${traceBox(n,ex)}<p>${desc}</p><h2>Твоя задача</h2>${steps(k,a)}
    <details><summary>Посмотреть открытые тесты</summary>${cases.map(([input,expect])=>code((input?input+'\n':'')+'Ожидаемый вывод → '+expect)).join('')}</details>
    <h3>Опыт с ошибкой</h3><p>${debug}</p>${out('https://docs.python.org/3/tutorial/','Документация Python')}</article>
-   <aside><div class="editor"><div class="row"><b>practice.py</b><button id="reset">Вернуть заготовку</button></div>
+   <aside><button class="jump to-task">↑ К заданию</button><div class="editor"><div class="row"><b>practice.py</b><button id="reset">Вернуть заготовку</button></div>
    <textarea aria-label="Редактор Python" spellcheck="false" autocapitalize="off" id="py">${esc(state['code'+n]??stub)}</textarea>
    <div class="actions"><button id="run" class="btn">▷ Запустить</button><button id="test" class="btn light">Проверить</button></div>
    ${label('Консоль · Python / Skulpt')}<pre aria-live="polite" id="result">Здесь появится результат.</pre></div><p class="muted">Черновик сохраняется в этом браузере. Проверка запускает твой код на примерах из тестов.${s[8]?' Оставь каждую входную переменную на отдельной строке без отступа. Тесты подставят свои значения.':n>=7?' «Запустить» выполняет только твой код. «Проверить» добавляет вызовы функции из тестов. Перед проверкой убери отладочный вывод.':''}</p></aside></div>`+end(k,id,n)
@@ -127,14 +129,20 @@ function lesson(id,n){
  const exp=id==='week'?demos.findIndex(d=>d[1].includes(n)):-1;
  const lang=n>48?'go':'python';
  const path='exercises/backend/'+lang+'/README.md';
- const refs=id==='week'?getBooks(n):getBooks(mi===0?8:24);
- return before+suffix+`<h1>${esc(w.title)}</h1><div class="layout"><article>
- <p class="lead">${esc(w.task)}</p><p>${esc(w.theory)}</p><h2>Разбери пример</h2>${code(w.example)}${exp>=0?demo(exp):""}
+ const refs=id==='week'?getBooks(n):getBooks(mi<2?8:24);
+ const g=guideFor(id,n);
+ return before+suffix+`<h1>${esc(w.title)}</h1><div class="layout course-lesson"><article>
+ <p class="lead">${esc(w.task)}</p>
+ ${g?.files?`<div class="work-files"><b>Рабочие файлы</b><div>${esc(g.files)}</div></div>`:''}
+ <p>${esc(w.theory)}</p>
+ <h2>Разбери пример</h2>${guideMarkup(k,w.example,g)}${exp>=0?demo(exp):""}
  <h2>Сделай по шагам</h2>${steps(k,w.steps)}
- <details><summary>Нужна подсказка</summary><p>${esc(w.hint)}</p></details>
+ ${troubleshoot(w,g)}
  <div class="callout"><h3>Как проверить себя</h3><p>${esc(w.check)}</p></div>
  <h2>Проверь понимание</h2><p>${esc(q.q)}</p><div id="answers">${q.options.map((o,i)=>`<button data-choice="${i}">${esc(o)}</button>`).join('')}</div><p aria-live="polite" id="why"></p>
- ${j===m.weeks.length-1?`<h2>Контрольная без ИИ</h2><p>${esc(m.exam)}</p>`:''}
+ <div class="row memorise"><button id="flag" ${state['review:'+k]?'disabled':''}>${state['review:'+k]?'✓ В списке повторения':'+ Повторить позже'}</button><a href="#review">Моя тетрадь →</a></div>
+ ${g?`<div class="vary"><h3>Измени одно условие</h3><p>${esc(g.transfer)}</p></div>`:''}
+ ${j===m.weeks.length-1?checkpoint(m,id,mi):''}
  ${end(k,id,n)}</article>
  <aside><div class="box"><h3>${esc(m.title)}</h3>${m.weeks.map((el,idx)=>rowLink(id,n-j+idx,el.title)).join('')}
  <p>Проект · ${esc(m.project)}</p>
@@ -144,7 +152,7 @@ function lesson(id,n){
  ${id==='week'&&[2,7,8,50,54,55,56].includes(n)?out(location.protocol==='file:'||local?path:'https://github.com/statura-v/coding_teach/blob/main/'+path,'Заготовка и автотесты'):''}
  ${id==='week'&&n===47?'<a href="#market">Текущий срез вакансий →</a>':''}
  ${id==='week'?([1,2,3,4,5,6,7,8,9,13,16,23,49,65].includes(n)?'<a href="#setup">Как запустить код →</a>':'')+'<a href="#labs">Задачи игрового клуба →</a>':''}</div>
- <details class="box"><summary>Что читать и смотреть</summary>${readings(refs)}</details></aside></div>`
+ ${relatedPractice(id,n)}<details class="box"><summary>Что читать и смотреть</summary>${readings(refs)}</details></aside></div>`
 }
 function practice(id,n){
  const s=START[n-1], k=id+'/'+n, area=$('#py');
@@ -214,9 +222,9 @@ function practice(id,n){
 }
 function choose(){
  const trials=[
- ['Выдать последнее место','У тебя один билет и два запроса. Реши, что увидит второй клиент, и реализуй это в мини-проекте.','#start/9'],
+ ['Выдать последнее место','В клубе одно свободное место. Обработай по очереди две заявки, а затем повтор от первого участника.','#start/9'],
  ['Уместить число в байт','Сравни, что произойдёт при сложении 255 и 1 на Python и в переменной из восьми бит.',hardware('embedded')],
- ['Поймать такт','Посмотри, как схема хранит значение между фронтами тактового сигнала. Определи, когда изменится выход.',hardware('rtl/2')],
+ ['Поймать такт','Проследи, как регистр хранит значение между фронтами тактового сигнала. Определи, когда изменится выход.',hardware('rtl/2')],
  ['Вернуть сервис','Запусти локальную страницу и воспроизведи сбой. Объясни, что изменилось после остановки процесса.','#ops/1']];
  return heading('Профессиональные пробы','Что тебе интереснее делать?','Попробуй по одной задаче из каждого направления. После каждой оцени, насколько хочется продолжать. Записывай оценки отдельно для каждого профиля.')+
  `<div class="library two">${trials.map(([t,d,u],i)=>`<div class="box c${i}">${label(paths[i][1])}<h3>${t}</h3><p>${d}</p>${link(u,'Открыть пробу','inline')}
@@ -231,7 +239,7 @@ function advice(){
 function progress(){
  return heading('Мой прогресс','Два профиля для занятий','Отметки и код сохраняются в этом браузере. Для переноса на другое устройство скачай копию своего профиля.')+
  `<div class="actions">${[0,1].map(i=>`<button data-slot="${i}" class="btn ${i===slot?'':'light'}">Профиль ${i+1}</button>`).join('')}</div>
- <div class="library two">${Object.entries({start:'Старт на Python',week:'Бэкенд',lab:'Игровой клуб',ops:'DevOps'}).map(([k,t])=>`<div class="box"><h3>${t}</h3><p>${count(k)} из ${totals[k]}</p>${meter(count(k),totals[k])}${link('#'+next(k),'Перейти','inline')}</div>`).join('')}</div>
+ ${practiceMenu()}<div class="library two">${Object.entries({sql:'SQL в браузере',start:'Старт на Python',week:'Бэкенд',lab:'Игровой клуб',ops:'DevOps'}).map(([k,t])=>`<div class="box"><h3>${t}</h3><p>${count(k)} из ${totals[k]}</p>${meter(count(k),totals[k])}${link('#'+next(k),'Перейти','inline')}</div>`).join('')}</div>
  <p>Книга по МК и RTL хранит свои отметки отдельно.</p><div class="actions"><button id="backup" class="btn">Скачать прогресс</button><button id="load" class="btn light">Загрузить из файла</button><input id="upload" type="file" accept=".json" hidden></div>`
 }
 function download(text,name,type='application/json'){
@@ -247,9 +255,12 @@ function profiles(){
   const data=JSON.parse(await file.text());
   if(data.version!==1||!data.state||typeof data.state!=='object'||Array.isArray(data.state))throw Error();
   for(const [k,v] of Object.entries(data.state)){
-    if(!((/^(start|lab|week|ops)\/\d+(:\d+)?$/.test(k)&&typeof v==='boolean')||
-    (/^code\d+$/.test(k)&&typeof v==='string')||(/^score[0-3]$/.test(k)&&/^[0-5]$/.test(v))||
-    (k==='last'&&/^(start|lab|week|ops)\/\d+$/.test(v))))throw Error()
+    if(!((/^(start|lab|week|ops|sql)\/\d+(:\d+)?$/.test(k)&&typeof v==='boolean')||
+    (/^code\d+$/.test(k)&&typeof v==='string')||
+    (/^query\d+$/.test(k)&&typeof v==='string'&&v.length<=8000)||
+    (/^note:(week|lab)\/\d+$/.test(k)&&typeof v==='string'&&v.length<=1600)||
+    (/^review:(week|lab)\/\d+$/.test(k)&&typeof v==='boolean')||(/^score[0-3]$/.test(k)&&/^[0-5]$/.test(v))||
+    (k==='last'&&/^(start|lab|week|ops|sql)\/\d+$/.test(v))))throw Error()
   }
   if(confirm('Заменить отметки и черновики профиля '+(slot+1)+'?')){state=data.state;save();render()}
  }catch{alert('Файл прогресса не распознан. Профиль не изменён.')}
@@ -258,32 +269,43 @@ function profiles(){
 function render(){
  clearTimeout(pollTimer);pyWorker?.terminate();pyWorker=null;
  let [id,n]=location.hash.slice(1).split('/');n=Number(n);activePage=id||'home';
- let view={course,setup,home,shelf,choose,progress,market:marketView,
+ let view={course,setup,home,shelf,choose,progress,market:marketView,sql:sqlIndex,review,
  models:()=>trail('course','К программе')+heading('Шесть опытов','Как работает бэкенд','Меняй параметры и сравнивай результат со своим прогнозом. Это учебные модели. Запускай настоящие сервисы и SQL в практикумах.')+'<div class="library two">'+demos.map((d,i)=>demo(i)).join('')+'</div>',
  labs:()=>heading('Практика по мотивам Python Growth Kit','Игровой клуб','От библиотеки игр до API клуба. Делай по одной функции за занятие. Каждый проект можно пройти без исходного архива.')+PROJECTS.map((m,i)=>chapter(m,i,'lab',PROJECTS.slice(0,i).reduce((a,b)=>a+b.weeks.length,0),i===0)).join(''),
  ops:()=>heading('Обзорный курс · 8 недель','DevOps на практике','Начни с локального сервера. Пройди путь от запуска до диагностики и восстановления.')+OPS.map((w,i)=>rowLink('ops',i+1,w[0])).join('')};
  const valid=Object.hasOwn(totals,id)&&n>0&&n<=totals[id]&&Number.isInteger(n);
  root.innerHTML=valid?lesson(id,n):Object.hasOwn(view,activePage)?view[activePage]():home();
- const current=({start:'course',setup:'course',lab:'course',labs:'course',week:'course',models:'course',ops:'choose'})[id]||activePage;
+ const current=({start:'course',setup:'course',lab:'course',labs:'course',week:'course',sql:'course',review:'progress',models:'course',ops:'choose'})[id]||activePage;
  document.querySelectorAll('header a').forEach(x=>{x.classList.toggle('active',x.hash==='#'+current)});
  document.title=($('h1')?.textContent||'Учимся')+' · Coding Teach';
  updateCircle();window.scrollTo(0,0);
  if(valid){
    const k=id+'/'+n;
    document.querySelectorAll('[data-mark]').forEach(x=>x.onchange=()=>{state[x.dataset.mark]=x.checked;save()});
-   if(id==='start')practice(id,n);
+   if(id==='start'){practice(id,n);initTrace(n)}
+   if(id==='sql')initSQL(n);
+   if($('.to-code')){
+     $('.to-code').onclick=()=>$('.practice aside').scrollIntoView({block:'start'});
+     $('.to-task').onclick=()=>$('.practice article h2, .sql-question').scrollIntoView({block:'start'})
+   }
    if($('#mark'))$('#mark').onclick=()=>{state[k]=!state[k];save();$('#mark').textContent=state[k]?'✓ Пройдено':'Отметить пройденным'};
    if($('#answers')){
-     const q=(id==='week'?BACKEND:PROJECTS).flatMap(m=>m.weeks)[n-1].quiz;
+     const w=getWeek(id,n),q=w.quiz;
+     initGuide(k,w);
+     $('#flag').onclick=()=>flagForReview(k);
      document.querySelectorAll('[data-choice]').forEach(x=>x.onclick=()=>{
        const ok=+x.dataset.choice===q.correct;
        $('#answers').querySelectorAll('button').forEach(b=>b.className='');
-       x.className=ok?'right':'wrong';$('#why').textContent=ok?'Верно. '+q.why:'Попробуй ещё раз. Вернись к примеру и проверь предположение.'
+       x.className=ok?'right':'wrong';
+       if(!ok)flagForReview(k);
+       $('#why').textContent=ok?'Верно. '+q.why:'Попробуй ещё раз. '+w.hint;
      })
    }
  }
  demosInit();if(id==='market')marketInit();
+ if($('#lesson-search'))initSearch();
  if(id==='progress')profiles();
+ if(id==='review')reviewInit();
  if(id==='choose'){advice();document.querySelectorAll('[data-score]').forEach(x=>x.onchange=()=>{state['score'+x.dataset.score]=x.value;save();advice()})}
 }
 window.addEventListener('hashchange',render);

@@ -13,7 +13,7 @@ def check(browser, width):
     page.on("pageerror", lambda exc: errors.append(str(exc)))
     page.goto((ROOT / "index.html").as_uri() + "#home")
     counts = page.evaluate("""() => {
-        let pages = 0, choices = 0;
+        let pages = 0, choices = 0, exams = 0;
         for (const [section, total] of Object.entries(totals)) {
             const modules = {week: BACKEND, lab: PROJECTS}[section];
             const lessons = modules?.flatMap(m => m.weeks);
@@ -23,6 +23,25 @@ def check(browser, width):
                 history.replaceState(null, '', hash);
                 render();
                 pages++;
+                if (lessons) {
+                    if (document.querySelector('.exam')) exams++;
+                    verify(document.getElementById('notebook'), 'notebook');
+                    document.querySelectorAll('.walk').forEach(el => {el.open = true});
+                    verify(document.querySelectorAll('.walk li').length >= 2, 'guide steps');
+                    verify(document.querySelector('.observation').innerText.trim(), 'observation');
+                    verify(document.querySelector('.vary p').innerText.trim(), 'transfer');
+                }
+                if(section === 'start'){
+                    for (const [line,value] of TRACES[i][1]) {
+                        document.getElementById('trace-next').click();
+                        verify(document.getElementById('frame').textContent.includes(value), 'frame');
+                        verify(document.querySelectorAll('.trace-line')[line-1].classList.contains('highlight'), 'trace line');
+                    }
+                }
+                if(section === 'sql'){
+                    verify(document.getElementById('query').value === SQL_TRACK[i][2], 'SQL example');
+                    document.querySelectorAll('article details').forEach(el=>{el.open=true});
+                }
                 verify(document.documentElement.scrollWidth <= innerWidth+1, 'overflow');
                 if (!lessons) continue;
                 const current = lessons[i];
@@ -44,9 +63,25 @@ def check(browser, width):
                 }
             }
         }
-        return [pages, choices];
+        return [pages, choices, exams];
     }""")
-    assert counts == [138, 363], counts
+    assert counts == [148, 363, 29], counts
+    page.goto((ROOT / "index.html").as_uri() + "#course")
+    page.fill("#lesson-search", "LEFT JOIN")
+    assert page.locator('#matches a[href="#week/14"]').count() == 1
+    assert page.locator('#matches a[href="#sql/6"]').count() == 1
+    page.goto((ROOT / "index.html").as_uri() + "#sql/1")
+    page.click("#runSQL")
+    page.wait_for_selector("#response table")
+    assert page.locator("#response tbody tr").count() == 3
+    page.click("#testSQL")
+    page.wait_for_function("document.getElementById('response').textContent.includes('Набор А')")
+    assert not page.inner_text("#passed")
+    page.goto((ROOT / "index.html").as_uri() + "#review")
+    page.wait_for_selector("[data-repeat]")
+    assert page.locator(".flush").inner_text().endswith("121")
+    page.locator("[data-repeat]").first.click()
+    assert page.inner_text("#feedback")
     page.goto((ROOT / "index.html").as_uri() + "#start/1")
     page.click("#run")
     page.wait_for_function("document.getElementById('result').textContent.trim()==='Пока'")
