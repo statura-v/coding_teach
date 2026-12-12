@@ -75,13 +75,22 @@ function setup(){
  `<article><h2>01 · Установи инструменты</h2><p>${out('https://www.python.org/downloads/','Python')} · ${out('https://git-scm.com/downloads','Git')} · ${out('https://code.visualstudio.com/','VS Code')}. При установке Python в Windows проверь, что интерпретатор доступен из терминала. Перезапусти редактор.</p>
  <h2>02 · Выбери папку</h2><p>В редакторе открой пустую папку workshop и выбери «Терминал → Создать терминал». Выполни команды по одной. Первые две показывают версии, третья начинает локальную историю изменений.</p>
  ${code('python --version\ngit --version\ngit init')}<p>Если первая команда не найдена, попробуй py -3 в Windows или python3 в Linux и macOS. Сохрани в файле hello.py строку print("OK"). Выполни python hello.py. Если файл не найден, проверь текущую папку и расширение файла.</p>
- <h2>03 · Отдели зависимости</h2><p>Создай окружение один раз на проект. При работе в PowerShell для Windows используй следующие команды.</p>
- ${code('python -m venv .venv\n.\\.venv\\Scripts\\python.exe -m pip install pytest ruff\n.\\.venv\\Scripts\\python.exe hello.py')}
- <p>В Linux, macOS и WSL команды выглядят так.</p>${code('python3 -m venv .venv\n.venv/bin/python -m pip install pytest ruff\n.venv/bin/python hello.py')}
- <p>Выбери этот интерпретатор в редакторе. В дальнейших уроках python означает Python выбранного окружения. В файле .gitignore перечисли .venv/, __pycache__/ и .env на отдельных строках. Не добавляй пароли и локальную базу в Git.</p>
- <h2>04 · Проверь первую версию</h2>${code('git status\ngit add hello.py .gitignore\ngit diff --cached\ngit commit -m "Run first Python script"')}
- <p>При первом коммите Git может запросить имя и почту. Для публичной истории можно взять noreply-адрес в настройках GitHub. После коммита проверь git log --oneline.</p>
- <h2>05 · Перед второй половиной курса</h2><p>Установи ${out('https://go.dev/doc/install','Go')}, открой новый терминал и выполни go version. В новой папке создай модуль командой go mod init example.com/workshop. Для проверки пакета используй go test ./... из корня модуля.</p>
+ <h2>03 · Отдели зависимости</h2><p>Виртуальное окружение хранит библиотеки конкретного проекта. Создай его в папке workshop один раз. В PowerShell для Windows выполни команды по одной. Если выше сработало только py -3, замени им python в первой команде.</p>
+ ${code('python -m venv .venv\n.\\.venv\\Scripts\\python.exe -m pip install pytest ruff mypy\n.\\.venv\\Scripts\\python.exe hello.py')}
+ <p>В Linux, macOS и WSL используй эти команды.</p>${code('python3 -m venv .venv\n.venv/bin/python -m pip install pytest ruff mypy\n.venv/bin/python hello.py')}
+ <h3>Как возвращаться к занятиям</h3>
+ <p>В новом терминале открой ту же папку и активируй окружение. В PowerShell введи .\\.venv\\Scripts\\Activate.ps1, в bash или zsh — source .venv/bin/activate. Проверь путь к интерпретатору.</p>
+ ${code('python -c "import sys; print(sys.executable)"\npython -m pytest --version')}
+ <p>В первом ответе должен быть путь к .venv, во втором — версия pytest. Если PowerShell не разрешает запуск скрипта, просто используй .\\.venv\\Scripts\\python.exe вместо python из корня проекта, как на шаге 03. Вызов fastapi dev main.py тогда запиши как .\\.venv\\Scripts\\fastapi.exe dev main.py. В редакторе укажи тот же интерпретатор. Подробнее в ${out('https://docs.python.org/3/library/venv.html','руководстве по venv')}.</p>
+ <h2>04 · Сохрани первую версию</h2>
+ <p>Создай файл .gitignore в папке workshop. Перечисли в нём локальные файлы и каталоги, которые не должны попасть в историю проекта.</p>
+ ${code('.venv/\n__pycache__/\n.pytest_cache/\n.ruff_cache/\n.mypy_cache/\n.env\n*.db\n*.sqlite*')}
+ <p>Добавь hello.py и .gitignore в будущий коммит. Просмотри изменения. Если Git открыл просмотрщик, клавиша q вернёт тебя в терминал.</p>
+ ${code('git status\ngit add hello.py .gitignore\ngit diff --cached\ngit commit -m "Run first Python script"')}
+ <p>Если Git запросил имя и почту, укажи их в этом проекте командами git config user.name "Твоё имя" и git config user.email "Твой адрес". Подставь свои данные. Для публикации подойдёт noreply-адрес из настроек GitHub. Повтори команду коммита и проверь git log --oneline.</p>
+ <h2>05 · Когда понадобятся остальные инструменты</h2>
+ <p>До девятой недели достаточно Python и Git. На неделе 9 установишь FastAPI. К неделе 13 понадобятся ${out('https://www.postgresql.org/download/','PostgreSQL')} и клиент psql. Проверь psql --version и подключение к локальному серверу, например psql -d postgres -U postgres, если при установке создана эта роль. Внутри psql введи SELECT 1; и выйди через \\q. Базу workshop создашь в самом уроке.</p>
+ <p>На неделе 23 используется ${out('https://docs.docker.com/compose/install/','Docker Compose')}. Сначала запусти Docker и проверь docker compose version. Перед неделей 49 установи ${out('https://go.dev/doc/install','Go')} и выполни go version в новом терминале. Примеры с маршрутами HTTP требуют Go 1.22 или новее. Модуль создадим один раз на неделе 49.</p>
  ${link('#week/1','Начать первую неделю')}</article>`
 }
 function code(txt){return `<pre><code>${esc(txt)}</code></pre>`}
@@ -105,11 +114,11 @@ function lesson(id,n){
    <aside><div class="editor"><div class="row"><b>practice.py</b><button id="reset">Вернуть заготовку</button></div>
    <textarea aria-label="Редактор Python" spellcheck="false" autocapitalize="off" id="py">${esc(state['code'+n]??stub)}</textarea>
    <div class="actions"><button id="run" class="btn">▷ Запустить</button><button id="test" class="btn light">Проверить</button></div>
-   ${label('Консоль · Python / Skulpt')}<pre aria-live="polite" id="result">Здесь появится результат.</pre></div><p class="muted">Черновик сохраняется в этом браузере. Проверка запускает твой код на примерах из тестов.${s[8]?' При проверке первые '+s[8]+' стр. с исходными данными заменяются. Оставь их на месте.':''}</p></aside></div>`+end(k,id,n)
+   ${label('Консоль · Python / Skulpt')}<pre aria-live="polite" id="result">Здесь появится результат.</pre></div><p class="muted">Черновик сохраняется в этом браузере. Проверка запускает твой код на примерах из тестов.${s[8]?' Оставь каждую входную переменную на отдельной строке без отступа. Тесты подставят свои значения.':n>=7?' «Запустить» выполняет только твой код. «Проверить» добавляет вызовы функции из тестов. Перед проверкой убери отладочный вывод.':''}</p></aside></div>`+end(k,id,n)
  }
  if(id==='ops'){
    const [t,p,e,a,c,u]=OPS[n-1];
-   return before+suffix+`<article><h1>${t}</h1><p>${p}</p>${code(e)}<h2>Практика</h2><p>${a}</p><h3>Как проверить</h3><p>${c}</p>${out(u,'Первоисточник')}${end(k,id,n)}</article>`
+   return before+suffix+`<article><h1>${t}</h1><p>${p}</p>${code(e)}<h2>Практика</h2><p>${a}</p><h3>Как проверить</h3><p>${c}</p>${out(u,'Первоисточник')} · <a href="#setup">Рабочее место</a>${n===5?' · <a href="#start/8">Функция page</a>':''}${end(k,id,n)}</article>`
  }
  const modules=id==='lab'?PROJECTS:BACKEND;
  let j=n-1,mi=0;
@@ -131,17 +140,22 @@ function lesson(id,n){
  <p>Проект · ${esc(m.project)}</p>
  ${id==='week'?out(REFERENCES[n-1][1],REFERENCES[n-1][0]):''}
  ${out(w.source||m.source,'Материал модуля')}
+ ${id==='lab'&&n>=12&&n<=21&&n!==17?'<a href="#lab/'+(n<17?11:17)+'">Команда PY и окружение →</a>':''}
  ${id==='week'&&[2,7,8,50,54,55,56].includes(n)?out(location.protocol==='file:'||local?path:'https://github.com/statura-v/coding_teach/blob/main/'+path,'Заготовка и автотесты'):''}
  ${id==='week'&&n===47?'<a href="#market">Текущий срез вакансий →</a>':''}
- ${id==='week'?(n<=8?'<a href="#setup">Как запустить код →</a>':'')+'<a href="#labs">Задачи игрового клуба →</a>':''}</div>
+ ${id==='week'?([1,2,3,4,5,6,7,8,9,13,16,23,49,65].includes(n)?'<a href="#setup">Как запустить код →</a>':'')+'<a href="#labs">Задачи игрового клуба →</a>':''}</div>
  <details class="box"><summary>Что читать и смотреть</summary>${readings(refs)}</details></aside></div>`
 }
 function practice(id,n){
  const s=START[n-1], k=id+'/'+n, area=$('#py');
- const persist=()=>{state['code'+n]=area.value;delete state[k];$('#passed').textContent='';save()};
+ const persist=()=>{
+   pyWorker?.terminate();pyWorker=null;
+   state['code'+n]=area.value;delete state[k];$('#passed').textContent='';
+   $('#result').textContent='Код изменился. Запусти его или проверь ещё раз.';save()
+ };
  area.oninput=persist;
  area.onkeydown=e=>{
-  if(e.key==='Tab'&&!e.shiftKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();area.setRangeText('    ',area.selectionStart,area.selectionEnd,'end');persist()}
+  if(e.key==='Tab'&&!e.shiftKey&&!e.ctrlKey&&!e.altKey&&area.selectionStart===area.selectionEnd){e.preventDefault();area.setRangeText('    ',area.selectionStart,area.selectionEnd,'end');persist()}
   if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))$('#run').click();
  };
  $('#reset').onclick=()=>{if(area.value===s[5]||confirm('Заменить текущий код заготовкой?')){area.value=s[5];persist()}};
@@ -154,17 +168,31 @@ function practice(id,n){
          Sk.configure({__future__:Sk.python3,execLimit:1200,output:t=>{buf+=t;if(buf.length>6000)throw Error('Слишком много строк. Проверь цикл.')}});
          await Sk.misceval.asyncToPromise(()=>Sk.importMainWithBody('<practice>',false,program,true));
          if(expect===null){result=buf||'Код выполнен. Для вывода вызови print().';break}
-         const ok=buf.trim()===expect;
-         result+=(ok?'✓ ':'× ')+'Тест '+(i+1)+(ok?'':' · ждали '+expect+', получено '+(buf.trim()||'пусто'))+'\n';
+         const ok=buf.replace(/\n$/, '')===expect;
+         result+=(ok?'✓ ':'× ')+'Тест '+(i+1)+(ok?'':' · ждали '+JSON.stringify(expect)+', получено '+(buf?JSON.stringify(buf.replace(/\n$/, '')):'пусто'))+'\n';
          if(!ok){self.postMessage({result});return}
        }
        self.postMessage({result,success:data[0][1]!==null});
-     }catch(e){self.postMessage({result:result+String(e)})}
+     }catch(e){
+       const error=String(e);
+       const help=[
+         ['SyntaxError','Проверь парные кавычки и скобки, а также двоеточие перед блоком.'],
+         ['IndentationError','Сверь отступы соседних строк. Внутри блока добавь четыре пробела.'],
+         ['NameError','Проверь написание имени, регистр и порядок строк. Строки текста заключай в кавычки.'],
+         ['TypeError','Проверь типы значений. Убедись, что функция действительно возвращает результат.'],
+         ['IndexError','Сравни индекс с длиной списка. Что произойдёт при пустом списке?'],
+         ['KeyError','Перед чтением поля выясни, есть ли такой ключ в словаре.'],
+         ['ValueError','Посмотри, какое значение пришло на вход и можно ли его преобразовать.']
+       ].find(([name])=>error.includes(name));
+       self.postMessage({result:result+error+(help?'\n'+help[1]:'')})
+     }
    }
  }
  function execute(test){
    const src=area.value;
-   const tasks=test?s[6].map(([inp,exp])=>[s[8]?inp+'\n'+src.split('\n').slice(s[8]).join('\n'):src+'\n'+inp,exp]):[[src,null]];
+   let tasks;
+   try {tasks=test?practiceCases(src,s):[[src,null]]}
+   catch(e){$('#result').textContent=e.message;return}
    const workerSrc='('+skulptWorker.toString()+').call(self);('+workerBody.toString()+')();';
    const url=URL.createObjectURL(new Blob([workerSrc],{type:'text/javascript'}));
    if(pyWorker)pyWorker.terminate();
@@ -175,7 +203,9 @@ function practice(id,n){
      w.terminate();clearTimeout(timer);
      if(pyWorker!==w||!$('#result'))return;
      pyWorker=null;$('#result').textContent=result;
-     if(passed && src===area.value){state[k]=true;$('#passed').textContent='✓ Тесты пройдены';save()}
+     if(test && src===area.value){
+       state[k]=Boolean(passed);$('#passed').textContent=passed?'✓ Тесты пройдены':'';save()
+     }
    }
    w.onmessage=e=>finish(e.data.result,e.data.success);
    w.onerror=e=>finish('Ошибка запуска. '+e.message);w.postMessage(tasks)
@@ -186,7 +216,7 @@ function choose(){
  const trials=[
  ['Выдать последнее место','У тебя один билет и два запроса. Реши, что увидит второй клиент, и реализуй это в мини-проекте.','#start/9'],
  ['Уместить число в байт','Сравни, что произойдёт при сложении 255 и 1 на Python и в переменной из восьми бит.',hardware('embedded')],
- ['Поймать такт','Нарисуй три изменения сигнала. В опыте с регистром проверь, в какой момент меняется выход.',hardware('rtl/2')],
+ ['Поймать такт','Посмотри, как схема хранит значение между фронтами тактового сигнала. Определи, когда изменится выход.',hardware('rtl/2')],
  ['Вернуть сервис','Запусти локальную страницу и воспроизведи сбой. Объясни, что изменилось после остановки процесса.','#ops/1']];
  return heading('Профессиональные пробы','Что тебе интереснее делать?','Попробуй по одной задаче из каждого направления. После каждой оцени, насколько хочется продолжать. Записывай оценки отдельно для каждого профиля.')+
  `<div class="library two">${trials.map(([t,d,u],i)=>`<div class="box c${i}">${label(paths[i][1])}<h3>${t}</h3><p>${d}</p>${link(u,'Открыть пробу','inline')}

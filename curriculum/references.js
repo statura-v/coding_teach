@@ -17,7 +17,7 @@ window.REFERENCES = [
   ["SQLAlchemy · транзакции и управление сессией","https://docs.sqlalchemy.org/en/20/orm/session_transaction.html"],
   ["Alembic · автогенерация и ручная проверка миграций","https://alembic.sqlalchemy.org/en/latest/autogenerate.html"],
   ["FastAPI · права доступа и области действия OAuth2","https://fastapi.tiangolo.com/advanced/security/oauth2-scopes/"],
-  ["PostgreSQL · исключающие ограничения для пересекающихся интервалов","https://www.postgresql.org/docs/current/rangetypes.html#RANGETYPES-CONSTRAINT"],
+  ["PostgreSQL · частичные уникальные индексы для активных броней","https://www.postgresql.org/docs/current/indexes-partial.html"],
   ["PostgreSQL · условное обновление и RETURNING","https://www.postgresql.org/docs/current/sql-update.html"],
   ["FastAPI · хеширование паролей и токены доступа","https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/"],
   ["Testcontainers для Python · тестирование с настоящей базой данных","https://testcontainers.com/guides/getting-started-with-testcontainers-for-python/"],

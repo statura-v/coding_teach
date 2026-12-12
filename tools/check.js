@@ -27,6 +27,27 @@ assert.equal(unique.size,121);
 assert.equal(OPS.length,8);
 assert.equal(START.length,9);
 assert(START.every(s=>s[6].length&&s[4].length===3));
+for(const s of START){
+ const testPrograms=practiceCases(s[5],s);
+ assert.equal(testPrograms.length,s[6].length);
+ assert.equal(new Set(testPrograms.map(([src])=>src)).size,testPrograms.length,s[0]);
+ if(s[8]){
+  for(const [i,[src,expected]] of testPrograms.entries()){
+   assert(src.startsWith(s[6][i][0]+'\n'),s[0]);
+   assert.equal(expected,s[6][i][1]);
+  }
+ }
+}
+const sample='# my notes\n\nbooked=2\ncapacity = 8\nprint("sample")';
+assert.equal(practiceCases(sample,START[1])[1][0],'# my notes\n\nbooked = 4\ncapacity = 4\nprint("sample")');
+assert.throws(()=>practiceCases('capacity == 8\nbooked = 2',START[1]),/capacity/);
+for(const [title,goal,example,task,check,source] of OPS){
+ assert(title&&goal&&example&&task&&check&&new URL(source).protocol==='https:');
+}
+assert.equal(BOOKS.at(-1)[0],REFERENCES.length);
+for(const [until,title,items] of BOOKS){
+ assert(until>0&&title&&items.every(([kind,t,url,note])=>kind&&t&&note&&new URL(url).protocol==='https:'));
+}
 for (const [,file] of fs.readFileSync(path.join(root,'index.html'),'utf8').matchAll(/(?:src|href)="([^"#]+)"/g)){
  if(!file.startsWith('http'))assert(fs.statSync(path.join(root,file)).isFile(),file);
 }
@@ -34,6 +55,24 @@ console.log('96 недель, 96 ссылок, 25 практикумов, 9 за
 
 // Test the trend function against synthetic arithmetic sequences, separate from the public data.
 const vm=require('node:vm');
+const models={code:text=>text};
+vm.runInNewContext(fs.readFileSync(path.join(root,'assets/experiments.js'),'utf8')+'\nthis.models=demos',models);
+const [overlap,http,join,seat,wait,queue]=models.models.map(m=>m[4]);
+assert.match(overlap([12,14]),/Свободно/);
+assert.match(overlap([11,14]),/Есть пересечение/);
+assert.match(overlap([14,14]),/порядок/);
+assert.match(http([0,2,1]),/HTTP 200/);
+assert.match(http([1,1,0]),/HTTP 201/);
+assert.match(http([1,1,1]),/HTTP 409/);
+assert.match(http([1,0,0]),/HTTP 422/);
+assert.match(join([0,0]),/результате — 0/);
+assert.match(join([1,0]),/результате — 2.*даст 0/);
+assert.match(join([1,2]),/результате — 3.*даст 2/);
+assert.match(seat([0,4]),/Подтверждений 2/);
+assert.match(seat([1,4]),/Подтверждений 1/);
+assert.match(wait([5,2,50]),/через 150 мс/);
+assert.match(queue([8,1,2]),/за период — 5/);
+console.log('Проверены открытые случаи Python и граничные условия шести интерактивных моделей.');
 const context={};
 vm.runInNewContext(fs.readFileSync(path.join(root,'assets/market.js'),'utf8'),context);
 const observations=Array.from({length:30},(_,i)=>({

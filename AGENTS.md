@@ -15,3 +15,5 @@ node --check assets/app.js
 node --check assets/experiments.js
 node --check assets/market.js
 ```
+
+При наличии Playwright и Edge или Chromium запусти также `python tools/test_course.py`. Тест использует отдельный профиль без доступа к сети, проверяет отображение занятий, подсветку каждого варианта ответа и запуск редактора. Правильность объяснений и условий всё равно проверяй на примерах.
