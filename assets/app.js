@@ -134,7 +134,7 @@ function lesson(id,n){
  return before+suffix+`<h1>${esc(w.title)}</h1><div class="layout course-lesson"><article>
  <p class="lead">${esc(w.task)}</p>
  ${g?.files?`<div class="work-files"><b>Рабочие файлы</b><div>${esc(g.files)}</div></div>`:''}
- <p>${esc(w.theory)}</p>
+ <p>${esc(w.theory)}</p>${foundationMarkup(id,n)}
  <h2>Разбери пример</h2>${guideMarkup(k,w.example,g)}${exp>=0?demo(exp):""}
  <h2>Сделай по шагам</h2>${steps(k,w.steps)}
  ${troubleshoot(w,g)}
@@ -148,6 +148,9 @@ function lesson(id,n){
  <p>Проект · ${esc(m.project)}</p>
  ${id==='week'?out(REFERENCES[n-1][1],REFERENCES[n-1][0]):''}
  ${out(w.source||m.source,'Материал модуля')}
+ ${id==='week'&&[16,19,42,70].includes(n)?out('https://www.postgresql.org/docs/current/transaction-iso.html','Уровни изоляции в PostgreSQL'):''}
+ ${id==='week'&&[37,38,77].includes(n)?out('https://www.rabbitmq.com/docs/confirms','Два вида подтверждений RabbitMQ'):''}
+ ${id==='week'&&n===20?out('https://www.postgresql.org/docs/current/sql-update.html','Условное обновление и RETURNING'):''}
  ${id==='lab'&&n>=12&&n<=21&&n!==17?'<a href="#lab/'+(n<17?11:17)+'">Команда PY и окружение →</a>':''}
  ${id==='week'&&[2,7,8,50,54,55,56].includes(n)?out(location.protocol==='file:'||local?path:'https://github.com/statura-v/coding_teach/blob/main/'+path,'Заготовка и автотесты'):''}
  ${id==='week'&&n===47?'<a href="#market">Текущий срез вакансий →</a>':''}

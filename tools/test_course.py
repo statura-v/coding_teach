@@ -28,7 +28,14 @@ def check(browser, width):
                     verify(document.getElementById('notebook'), 'notebook');
                     document.querySelectorAll('.walk').forEach(el => {el.open = true});
                     verify(document.querySelectorAll('.walk li').length >= 2, 'guide steps');
-                    verify(document.querySelector('.observation').innerText.trim(), 'observation');
+                    verify(document.querySelector('.walk:not(.basis) .observation').innerText.trim(), 'observation');
+                    const basics = foundationsFor(section,i+1);
+                    verify(document.querySelectorAll('.basis').length===basics.length, 'foundation links');
+                    basics.forEach((f,j)=>{
+                        const block=document.querySelectorAll('.basis')[j];
+                        verify(block.querySelector('.observation code').textContent===f.shows, 'expected output');
+                        verify(block.querySelector('summary').textContent===f.title, 'prerequisite');
+                    });
                     verify(document.querySelector('.vary p').innerText.trim(), 'transfer');
                 }
                 if(section === 'start'){
@@ -70,6 +77,10 @@ def check(browser, width):
     page.fill("#lesson-search", "LEFT JOIN")
     assert page.locator('#matches a[href="#week/14"]').count() == 1
     assert page.locator('#matches a[href="#sql/6"]').count() == 1
+    page.fill("#lesson-search", "O(n²)")
+    assert page.locator('#matches a[href="#week/3"]').count() == 1
+    page.fill("#lesson-search", "ёмкость cap")
+    assert page.locator('#matches a[href="#week/51"]').count() == 1
     page.goto((ROOT / "index.html").as_uri() + "#sql/1")
     page.click("#runSQL")
     page.wait_for_selector("#response table")

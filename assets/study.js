@@ -24,6 +24,19 @@ function initTrace(n){
  $('#trace-prev').onclick=()=>showFrame(Math.max(-1,index-1));
  $('#trace-next').onclick=()=>showFrame(index===frames.length-1?-1:index+1);
 }
+function foundationsFor(id,n){
+ return FOUNDATIONS.filter(f=>(id==='week'?f.weeks:f.labs)?.includes(n))
+}
+function foundationMarkup(id,n){
+ return foundationsFor(id,n).map(f=>`<details class="walk basis">
+  <summary>${esc(f.title)}</summary>
+  <p>${esc(f.idea)}</p><p class="muted">${f.go?'Сохрани в отдельной пустой папке как demo.go. Выполни go run demo.go.':'Сохрани как demo.py в пустой папке. Выполни python demo.py.'}</p>
+  ${code(f.go||f.python)}
+  <div class="observation"><b>Вывод</b>${code(f.shows)}</div>
+  <p>${esc(f.why)}</p><p><b>Проверь себя.</b> ${esc(f.tryIt)}</p>
+  ${out(f.url,'Подробнее по теме')}
+ </details>`).join('')
+}
 function getWeek(id,n){
  return (id==='week'?BACKEND:PROJECTS).flatMap(m=>m.weeks)[n-1]
 }
@@ -165,7 +178,7 @@ function initSearch(){
  for(const [id,modules] of [['week',BACKEND],['lab',PROJECTS]]){
   modules.flatMap(m=>m.weeks).forEach((w,i)=>{
    const guide=guideFor(id,i+1);
-   add(id,i+1,w.title,[w.theory,w.task,...w.steps,w.example,guide?.pitfall,guide?.debug,id==='week'?(i<48?'Python':'Go')+' '+REFERENCES[i][0]:'']);
+   add(id,i+1,w.title,[w.theory,w.task,...w.steps,w.example,guide?.pitfall,guide?.debug,...foundationsFor(id,i+1).flatMap(f=>[f.title,f.idea,f.why,f.go||f.python]),id==='week'?(i<48?'Python':'Go')+' '+REFERENCES[i][0]:'']);
   })
  }
  for(const [id,lessons] of [['start',START],['ops',OPS],['sql',SQL_TRACK]]){

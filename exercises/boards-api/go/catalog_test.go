@@ -86,6 +86,7 @@ func TestInvalid(t *testing.T) {
 		{"empty", `{"name":""}`, 422}, {"spaces", `{"name":"  "}`, 422},
 		{"missing", `{}`, 422}, {"number", `{"name":7}`, 422},
 		{"null", `{"name":null}`, 422}, {"extra", `{"name":"Новая","id":9}`, 422},
+		{"case", `{"NAME":"Бета"}`, 422}, {"twoNames", `{"name":"Бета","Name":"Гамма"}`, 422},
 		{"invalid", `{"name":`, 422}, {"two", `{"name":"X"}{"name":"Y"}`, 422},
 		{"conflict", `{"name":" Атлас "}`, 409},
 	} {

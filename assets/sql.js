@@ -79,8 +79,9 @@ function sqlLesson(n){
  <aside><button class="jump to-task">↑ К заданию</button><div class="editor"><div class="row"><b>workshop.sql</b><button id="reset">Вернуть пример</button></div>
  <textarea id="query" aria-label="Запрос SQL" spellcheck="false" autocapitalize="off" maxlength="8000">${esc(state['query'+n]??example)}</textarea>
  <div class="actions"><button id="runSQL" class="btn">▷ Выполнить</button><button id="testSQL" class="btn light">Проверить</button></div>
- <div id="response" aria-live="polite">Запусти пример, сравни результат с заданием и измени запрос.</div></div>
- <p class="muted">SQLite работает в браузере. «Выполнить» использует выбранный набор, «Проверить» сравнивает заголовки, значения и порядок строк на обоих наборах. Запрос сохраняется у тебя.</p>
+ <div id="response" aria-live="polite">${state['query'+n]?'Открыт твой сохранённый запрос. Нажми «Выполнить», чтобы увидеть результат.':'Запусти пример, сравни результат с заданием и измени запрос.'}</div></div>
+ <p class="muted">SQLite работает в браузере. «Выполнить» использует выбранный набор, «Проверить» сравнивает заголовки, значения и порядок строк на обоих наборах. Запрос сохраняется у тебя. Совпадение на двух наборах не доказывает правильность для всех данных.</p>
+ ${n===8||n===9?'<p class="muted">13 декабря 2026 года обновили набор Б. Если решал задачу раньше, проверь запрос ещё раз.</p>':''}
  </aside></div>
  <div class="row end"><b id="passed">${state['sql/'+n]?'✓ Оба набора пройдены':''}</b>${nextLink}</div>`
 }
@@ -91,7 +92,7 @@ function sqlIndex(){
  ${link('#'+next('sql'),count('sql')?'Продолжить':'К первой задаче')}
  <p>Научишься фильтровать записи, связывать две таблицы и находить первую бронь каждой платы.</p>
  <p>Здесь выполняются запросы SQLite. Даты в учебных данных записаны текстом. Для транзакций с двумя подключениями используй PostgreSQL по инструкции курса.</p>
- ${out('https://www.sqlite.org/lang_select.html','Справочник SELECT')}${out('https://www.sqlite.org/windowfunctions.html','Оконные функции')}</aside></div>`
+ ${out('https://www.sqlite.org/lang_select.html','Справочник SELECT')}${out('https://www.sqlite.org/windowfunctions.html','Оконные функции')}${out('https://www.sqlite.org/datatype3.html','Типы и порядок сравнения текста')}</aside></div>`
 }
 function initSQL(n){
  const key='sql/'+n, area=$('#query'), sample=$('#sample'), response=$('#response');

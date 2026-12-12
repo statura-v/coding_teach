@@ -75,6 +75,7 @@ class BoardsTest(unittest.TestCase):
     def test_10_rejected_payload(self):
         cases = [
             {"name": ""}, {"name": "    "}, {}, {"name": None}, {"name": 7},
+            {"NAME": "Бета"}, {"name": "Бета", "Name": "Гамма"},
             {"name": "Бета", "id": 3}, {"name": "Тест", "extra": True},
         ]
         for payload in cases:

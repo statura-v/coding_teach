@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path');
 const assert=require('node:assert/strict');
 const root=path.join(__dirname,'..');
 global.window=global;
-for (let file of ['backend','references','projects','extra','start','guide-python','guide-go','guide-projects','sql','traces','checkpoints'])require(path.join(root,'curriculum',file+'.js'));
+for (let file of ['backend','references','projects','extra','start','guide-python','guide-go','guide-projects','sql','traces','checkpoints','foundations'])require(path.join(root,'curriculum',file+'.js'));
 require(path.join(root,'data','workshop.js'));
 assert.equal(BACKEND.length,24);
 assert.equal(REFERENCES.length,96);
@@ -36,6 +36,9 @@ for(const guide of guides){
 assert.equal(new Set(guides.map(g=>g.predict)).size,guides.length);
 assert(GUIDE_PROJECTS.every(g=>g.files));
 assert.equal(TRACES.length,START.length);
+const pageCases=START[7][6];
+assert(pageCases.find(([call])=>call.includes(' 07 ')));
+assert(pageCases.filter(([call])=>call.includes('repr(')).length>=6);
 TRACES.forEach(([question,frames,challenge],i)=>{
  const lines=START[i][2].split('\n');
  assert(question&&challenge&&frames.length>=2);
@@ -43,6 +46,22 @@ TRACES.forEach(([question,frames,challenge],i)=>{
 });
 assert.equal(SQL_TRACK.length,10);
 assert.equal(WORKSHOP.cases.length,2);
+assert.equal(FOUNDATIONS.length,12);
+for(const f of FOUNDATIONS){
+ assert(f.title&&f.idea&&f.shows&&f.tryIt&&f.why&&new URL(f.url).protocol==='https:');
+ assert(Boolean(f.python)!==Boolean(f.go),f.title);
+ assert(f.weeks.length&&f.weeks.every(n=>n>0&&n<=96),f.title);
+ assert((f.labs||[]).every(n=>n>0&&n<=25),f.title);
+}
+// A set of only pairs cannot distinguish "at least two" from "exactly two".
+assert(WORKSHOP.cases.some(c=>c.expected[7].values.some(([, ,n])=>n>2)));
+// Require a value equal to the average so that >= cannot pass as >.
+assert(WORKSHOP.cases.some(({expected})=>{
+ const totals=expected[3].values;
+ const avg=totals.reduce((sum,[,n])=>sum+n,0)/totals.length;
+ return totals.some(([,n])=>n===avg)&&
+  JSON.stringify(expected[8].values)===JSON.stringify(totals.filter(([,n])=>n>avg));
+}));
 for(const {tables,expected} of WORKSHOP.cases){
  assert.equal(expected.length,SQL_TRACK.length);
  assert(tables.booking.every(r=>tables.board.some(b=>b[0]===r[1])&&r[3]<r[4]));

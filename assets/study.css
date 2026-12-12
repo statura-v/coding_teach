@@ -109,3 +109,7 @@
  nav{overflow:visible;flex-wrap:wrap;justify-content:center;gap:0 16px;padding:8px 0}
  nav a{padding:7px 0;font-size:12px}
 }
+.walk.basis{border:1px solid #d5e0fa;background:#f8faff;overflow-wrap:anywhere}
+.walk.basis p{font-size:16px;line-height:1.65}
+.walk.basis .observation pre{background:none;color:#183866;padding:0;margin:6px 0 0;white-space:pre-wrap}
+.walk.basis .muted{font-size:14px}
